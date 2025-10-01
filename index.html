@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Change colors</title>
+</head>
+<body id="body">
+   
+    <style>
+        .title{
+            text-align: center;
+            color: rgb(146, 67, 202);
+            font-size: 40px;
+            margin: 20px 0;
+        }
+        button{
+            width: 100px;
+            height: 50px;
+            background-color:rgb(146, 67, 202);
+            color: white; 
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            margin: 10px 0;
+            border:  3px solid rgb(146, 67, 202);
+            transition: 0.5s;
+            font-size: 17px;
+            box-shadow: 0 0 40px rgb(146, 67, 202);
+        }
+        button:hover{
+            border-color: rgb(146, 67, 202);
+            background-color: #fff;
+            color: rgb(146, 67, 202);
+        }
+        ul{
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        ul li a div{
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            cursor: pointer;
+            margin: 5px 0;
+            display: none;
+        }
+        div:hover{
+            transform: scale(1.1);
+            transition: 0.5s;
+            border: 2px solid #fff;
+        }
+        #blue{
+            background-color:rgb(96, 192, 224) ;
+           
+        }
+        #yellow{
+            background-color: rgba(255, 255, 0, 0.651);
+        }
+        #pink{
+            background-color: pink;
+        }
+        #orange{
+            background-color: orange;
+        }
+        #green{
+            background-color: lightgreen;
+        }
+        #purple{
+            background-color: rgb(223, 148, 230);
+        }
+    </style>
+     <h1 class="title">Change colors</h1>
+     <button onclick="showColors()" id="colors-btn" >colors</button>
+    <ul>
+        <li><a><div onclick="blueColor()" id="blue"></div></a></li>
+        <li><a><div onclick="yellowColor()" id="yellow"></div></a></li>
+        <li><a><div onclick="pinkColor()" id="pink"></div></a></li>
+        <li><a><div onclick="orangeColor()" id="orange"></div></a></li>
+        <li><a><div onclick="greenColor()"  id="green"></div></a></li>
+        <li><a><div onclick="purpleColor()" id="purple"></div></a></li>
+    </ul>
+    <script>
+        // const colors = document.getElementById('colors');
+        const colors = document.querySelectorAll('ul li a div');
+        const colorsBtn = document.getElementById('colors-btn');
+        colorsBtn.addEventListener('click', showColors);
+        function showColors(){
+            colors.forEach(color => {
+                color.style.display = 'block';
+            });
+        }
+        function blueColor () {
+           document.getElementById("body").style.backgroundColor = "rgb(96, 192, 224)"; 
+        };
+        function yellowColor () {
+            document.getElementById("body").style.backgroundColor = "rgb(255, 255, 0, 0.651)";   
+        };
+        function pinkColor () {
+            document.getElementById("body").style.backgroundColor = "pink";   
+        };
+        function orangeColor () {
+            document.getElementById("body").style.backgroundColor = "orange";   
+        };    
+        function greenColor () {
+            document.getElementById("body").style.backgroundColor = "lightgreen";   
+        };
+        function purpleColor () {
+            document.getElementById("body").style.backgroundColor = "rgb(223, 148, 230)";   
+        };
+
+    </script>
+</body>
+</html>
